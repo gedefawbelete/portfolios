@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gedefaw Belete Ashagrie | Portfolio</title>
+    <meta name="description" content="Portfolio of Gedefaw Belete Ashagrie, a Full-Stack Developer & OJS Administrator based in Bahir Dar, Ethiopia specializing in PHP, Python, React, and AI.">
+    <meta property="og:title" content="Gedefaw Belete Ashagrie | Portfolio">
+    <meta property="og:description" content="Software Programmer specializing in full-stack web development and AI integration.">
+    <meta property="og:type" content="website">
+    <!-- Updated profile image as favicon -->
+    <link rel="icon" type="image/jpeg" href="my profile.jpg">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Load Color Theme -->
+    <script>
+        // Load saved color theme
+        const savedColor = localStorage.getItem('color') || 'blue';
+        document.documentElement.setAttribute('data-color', savedColor);
+    </script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: 'rgb(var(--color-primary) / <alpha-value>)', 
+                        darkBg: '#0f172a', // slate-900
+                        cardBg: '#1e293b', // slate-800
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dynamic Color System */
+        :root {
+            --color-primary: 59 130 246; /* blue-500 */
+            --color-secondary: 167 139 250; /* violet-400 */
+        }
+        [data-color="purple"] {
+            --color-primary: 168 85 247; /* purple-500 */
+            --color-secondary: 244 114 182; /* pink-400 */
+        }
+        [data-color="green"] {
+            --color-primary: 16 185 129; /* emerald-500 */
+            --color-secondary: 52 211 153; /* emerald-400 */
+        }
+        [data-color="orange"] {
+            --color-primary: 249 115 22; /* orange-500 */
+            --color-secondary: 253 186 116; /* orange-300 */
+        }
+        [data-color="rose"] {
+            --color-primary: 244 63 94; /* rose-500 */
+            --color-secondary: 251 113 133; /* rose-400 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, rgb(var(--color-primary)), rgb(var(--color-secondary)));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+        
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Floating animation for hero image */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Portfolio Item Transition */
+        .portfolio-item {
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+        
+        /* AI Chatbot Styles */
+        #ai-chat-window {
+            transform-origin: bottom right;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .chat-open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .chat-closed {
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .message-bubble {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Page Slide Transitions */
+        @keyframes slideOut {
+            0% { opacity: 1; transform: translateX(0); }
+            100% { opacity: 0; transform: translateX(-40px); }
+        }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .slide-exit {
+            animation: slideOut 0.3s ease-in forwards;
+        }
+        .slide-enter {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+        
+        /* Typing Cursor Animation */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: rgb(var(--color-primary));
+            vertical-align: middle;
+            margin-left: 4px;
+            margin-bottom: 2px;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white relative bg-slate-50 dark:bg-darkBg text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Fixed Social Sidebar (Modern Portfolio Feature) -->
+    <div class="hidden xl:flex flex-col items-center fixed left-8 bottom-0 z-40 gap-6">
+        <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="text-slate-400 hover:text-primary transition transform hover:-translate-y-1" title="GitHub">
+            <i class="fab fa-github text-xl"></i>
+        </a>
+        <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" class="text-slate-400 hover:text-primary transition transform hover:-translate-y-1" title="LinkedIn">
+            <i class="fab fa-linkedin text-xl"></i>
+        </a>
+        <div class="w-px h-24 bg-slate-700 mt-2"></div>
+    </div>
+
+    <!-- Fixed Email Sidebar -->
+    <div class="hidden xl:flex flex-col items-center fixed right-8 bottom-0 z-40 gap-6">
+        <div class="mb-24 flex items-center justify-center">
+            <a href="mailto:gedefaw49b@gmail.com" class="text-slate-400 hover:text-primary transition font-mono text-sm tracking-widest inline-block" style="writing-mode: vertical-rl;">
+                gedefaw49b@gmail.com
+            </a>
+        </div>
+        <div class="w-px h-24 bg-slate-700"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/90 dark:bg-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white hover:text-primary transition">GBA<span class="text-primary">.</span></a>
+                </div>
+                
+                <!-- Desktop Menu: Restored to Top -->
+                <div class="hidden md:flex items-center space-x-6 font-mono text-sm">
+                    <a href="#home" class="nav-link menu-item text-primary transition flex items-center gap-2" data-target="home"><i class="fas fa-home text-primary/80"></i> Home</a>
+                    <span class="text-slate-700 select-none">|</span>
+                    <a href="#about" class="nav-link menu-item text-slate-300 hover:text-white transition flex items-center gap-2" data-target="about"><i class="fas fa-user-astronaut text-primary/80"></i> About</a>
+                    <span class="text-slate-700 select-none">|</span>
+                    <a href="#services" class="nav-link menu-item text-slate-300 hover:text-white transition flex items-center gap-2" data-target="services"><i class="fas fa-laptop-code text-primary/80"></i> Services</a>
+                    <span class="text-slate-700 select-none">|</span>
+                    <a href="#portfolio" class="nav-link menu-item text-slate-300 hover:text-white transition flex items-center gap-2" data-target="portfolio"><i class="fas fa-folder-open text-primary/80"></i> Portfolio</a>
+                    <span class="text-slate-700 select-none">|</span>
+                    <a href="#contact" class="nav-link menu-item text-slate-300 hover:text-white transition flex items-center gap-2" data-target="contact"><i class="fas fa-envelope text-primary/80"></i> Contact</a>
+                    <span class="text-slate-700 select-none">|</span>
+                    <a href="#cv" class="nav-link menu-item text-slate-300 hover:text-white transition flex items-center gap-2" data-target="cv"><i class="fas fa-file-alt text-primary/80"></i> CV</a>
+                    
+                    <!-- Theme & Color Controls -->
+                    <div class="ml-4 flex items-center gap-3 border-l border-slate-300 dark:border-slate-700 pl-4">
+                        <div class="flex items-center gap-2">
+                            <button class="color-btn w-3.5 h-3.5 rounded-full bg-blue-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-blue-500 hover:scale-110 transition" data-color="blue" title="Blue"></button>
+                            <button class="color-btn w-3.5 h-3.5 rounded-full bg-purple-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-purple-500 hover:scale-110 transition" data-color="purple" title="Purple"></button>
+                            <button class="color-btn w-3.5 h-3.5 rounded-full bg-emerald-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-emerald-500 hover:scale-110 transition" data-color="green" title="Green"></button>
+                            <button class="color-btn w-3.5 h-3.5 rounded-full bg-orange-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-orange-500 hover:scale-110 transition" data-color="orange" title="Orange"></button>
+                            <button class="color-btn w-3.5 h-3.5 rounded-full bg-rose-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-rose-500 hover:scale-110 transition" data-color="rose" title="Rose"></button>
+                    <div class="ml-4 flex items-center border-l border-slate-700 pl-4 relative">
+                        <button id="desktop-color-toggle" class="text-slate-300 hover:text-white transition focus:outline-none p-2" title="Theme Colors">
+                            <i class="fas fa-palette text-lg"></i>
+                        </button>
+                        
+                        <!-- Desktop Color Dropdown -->
+                        <div id="desktop-color-dropdown" class="hidden absolute top-full right-0 mt-2 bg-cardBg border border-slate-700 rounded-xl shadow-2xl p-3 z-50">
+                            <div class="flex items-center gap-3">
+                                <button class="color-btn w-4 h-4 rounded-full bg-blue-500 ring-offset-2 ring-offset-slate-800 ring-blue-500 hover:scale-110 transition" data-color="blue" title="Blue"></button>
+                                <button class="color-btn w-4 h-4 rounded-full bg-purple-500 ring-offset-2 ring-offset-slate-800 ring-purple-500 hover:scale-110 transition" data-color="purple" title="Purple"></button>
+                                <button class="color-btn w-4 h-4 rounded-full bg-emerald-500 ring-offset-2 ring-offset-slate-800 ring-emerald-500 hover:scale-110 transition" data-color="green" title="Green"></button>
+                                <button class="color-btn w-4 h-4 rounded-full bg-orange-500 ring-offset-2 ring-offset-slate-800 ring-orange-500 hover:scale-110 transition" data-color="orange" title="Orange"></button>
+                                <button class="color-btn w-4 h-4 rounded-full bg-rose-500 ring-offset-2 ring-offset-slate-800 ring-rose-500 hover:scale-110 transition" data-color="rose" title="Rose"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <button class="color-btn w-3.5 h-3.5 rounded-full bg-blue-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-blue-500" data-color="blue"></button>
+                        <button class="color-btn w-3.5 h-3.5 rounded-full bg-purple-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-purple-500" data-color="purple"></button>
+                        <button class="color-btn w-3.5 h-3.5 rounded-full bg-emerald-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-emerald-500" data-color="green"></button>
+                        <button class="color-btn w-3.5 h-3.5 rounded-full bg-orange-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-orange-500" data-color="orange"></button>
+                        <button class="color-btn w-3.5 h-3.5 rounded-full bg-rose-500 ring-offset-2 ring-offset-white dark:ring-offset-darkBg ring-rose-500" data-color="rose"></button>
+                <div class="md:hidden flex items-center gap-2 relative">
+                    <button id="mobile-color-toggle" class="text-slate-300 hover:text-white focus:outline-none p-2 mr-1">
+                        <i class="fas fa-palette text-xl"></i>
+                    </button>
+                    
+                    <!-- Mobile Color Dropdown -->
+                    <div id="mobile-color-dropdown" class="hidden absolute top-full right-12 mt-2 bg-cardBg border border-slate-700 rounded-xl shadow-2xl p-3 z-50">
+                        <div class="flex items-center gap-3">
+                            <button class="color-btn w-4 h-4 rounded-full bg-blue-500 ring-offset-2 ring-offset-slate-800 ring-blue-500 hover:scale-110 transition" data-color="blue" title="Blue"></button>
+                            <button class="color-btn w-4 h-4 rounded-full bg-purple-500 ring-offset-2 ring-offset-slate-800 ring-purple-500 hover:scale-110 transition" data-color="purple" title="Purple"></button>
+                            <button class="color-btn w-4 h-4 rounded-full bg-emerald-500 ring-offset-2 ring-offset-slate-800 ring-emerald-500 hover:scale-110 transition" data-color="green" title="Green"></button>
+                            <button class="color-btn w-4 h-4 rounded-full bg-orange-500 ring-offset-2 ring-offset-slate-800 ring-orange-500 hover:scale-110 transition" data-color="orange" title="Orange"></button>
+                            <button class="color-btn w-4 h-4 rounded-full bg-rose-500 ring-offset-2 ring-offset-slate-800 ring-rose-500 hover:scale-110 transition" data-color="rose" title="Rose"></button>
+                        </div>
+                    </div>
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                    
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-b border-slate-700 font-mono">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" class="nav-link menu-item block px-3 py-2 text-base font-medium text-primary hover:bg-slate-700 rounded-md" data-target="home">Home</a>
+                <a href="#about" class="nav-link menu-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-700 rounded-md" data-target="about">About</a>
+                <a href="#services" class="nav-link menu-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-700 rounded-md" data-target="services">Services</a>
+                <a href="#portfolio" class="nav-link menu-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-700 rounded-md" data-target="portfolio">Portfolio</a>
+                <a href="#contact" class="nav-link menu-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-700 rounded-md" data-target="contact">Contact</a>
+                <a href="#cv" class="nav-link menu-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-700 rounded-md" data-target="cv">CV</a>
+                <a href="#cv" class="nav-link menu-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-700 rounded-md" data-target="cv">CV</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" data-view="home" class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12 reveal active">
+        <div class="flex-1 w-full max-w-2xl mx-auto lg:mx-0">
+            <!-- Modern Profile Interface Card -->
+            <div class="bg-cardBg/80 backdrop-blur-md rounded-2xl p-8 md:p-10 border border-slate-700 shadow-2xl relative overflow-hidden group">
+                <!-- Decorative background glow -->
+                <div class="absolute -top-20 -right-20 w-48 h-48 bg-primary/20 blur-3xl rounded-full pointer-events-none"></div>
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1 bg-green-500/10 text-green-400 border border-green-500/20 rounded-full text-xs font-mono font-semibold tracking-wide flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> AVAILABLE FOR WORK
+                    </span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl font-bold mb-3 text-white tracking-tight"><span class="gradient-text">Gedefaw Belete</span></h1>
+                <div class="h-8 md:h-10 mb-8 flex items-center">
+                    <h2 class="text-xl md:text-2xl text-slate-300 font-medium">
+                        I am a <span id="typed-text" class="text-primary font-bold"></span><span class="typing-cursor"></span>
+                    </h2>
+                </div>
+                
+                <!-- Replaced separated grids and badges with continuous text -->
+                <div class="mb-8 text-slate-300 text-base md:text-lg leading-relaxed">
+                    <p class="mb-3">
+                        I am a software professional based in <strong class="text-slate-100">Bahir Dar, Ethiopia</strong>, specializing in scalable web applications and enterprise systems. 
+                    </p>
+                    <p class="mb-3">
+                        You can reach me directly at <a href="mailto:gedefaw49b@gmail.com" class="text-primary hover:text-blue-400 hover:underline transition font-medium">gedefaw49b@gmail.com</a>.
+                    </p>
+                    <p>
+                        <strong class="text-slate-100 font-semibold mr-1">Core Stack:</strong> PHP, Python, React, and OpenCV.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mt-8">
+                <a href="#portfolio" data-target="portfolio" class="nav-link px-8 py-3.5 bg-primary text-white font-semibold rounded-lg shadow-lg shadow-primary/30 hover:bg-primary/90 transition transform hover:-translate-y-1 text-center flex items-center justify-center">
+                    <i class="fas fa-folder-open mr-2"></i> View My Work
+                </a>
+                <a href="#contact" data-target="contact" class="nav-link px-8 py-3.5 bg-transparent border border-slate-600 text-slate-300 font-semibold rounded-lg hover:bg-slate-800 hover:border-slate-400 transition transform hover:-translate-y-1 text-center flex items-center justify-center">
+                    <i class="far fa-envelope mr-2"></i> Contact Me
+                </a>
+            </div>
+        </div>
+        
+        <div class="flex-1 flex justify-center lg:justify-end">
+            <!-- Enhanced profile image container: Changed from circle to professional portrait -->
+            <div class="relative w-64 md:w-80 aspect-[4/5] rounded-2xl overflow-hidden border-4 border-slate-700 shadow-2xl shadow-primary/20 transition-transform duration-500 hover:-translate-y-2 hover:shadow-primary/40 hover:border-primary floating">
+                <img src="my profile.jpg" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Gedefaw+Belete'" 
+                     alt="Gedefaw Belete Ashagrie - Profile" 
+                     class="w-full h-full object-cover"
+                     loading="eager">
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW ABOUT / RESUME SECTION (AMARE LAYOUT STYLE) -->
+    <section id="about" data-view="about" class="hidden pt-32 pb-20 bg-cardBg min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Top Section: Bio, Info Grid, and Skill Bars -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20 reveal">
+                
+                <!-- Left: Bio & Personal Info -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 flex items-center">
+                        <span class="text-primary mr-3"><i class="fas fa-user-astronaut"></i></span> About Me
+                    </h2>
+                    <h3 class="text-xl font-medium text-slate-200 mb-4">I'm Gedefaw Belete Ashagrie, Software Programmer & OJS Administrator</h3>
+                    <p class="text-slate-400 leading-relaxed mb-8 text-sm">
+                        With extensive experience in software programming, system administration, and full-stack web technologies, I specialize in PHP, Python, React, and modern enterprise frameworks. I excel at building scalable web applications, integrating AI workflows like OpenCV, and delivering high-quality, centralized institutional dashboards.
+                    </p>
+                    
+                    <!-- Personal Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-4 text-sm mb-8">
+                        <div class="flex items-center gap-2 border-b border-slate-700/50 pb-2"><i class="fas fa-calendar-alt text-primary w-5"></i> <span class="text-slate-300"><strong class="text-white">Age:</strong> 30</span></div>
+                        <div class="flex items-center gap-2 border-b border-slate-700/50 pb-2"><i class="fas fa-graduation-cap text-primary w-5"></i> <span class="text-slate-300"><strong class="text-white">Degree:</strong> BSc in CS</span></div>
+                        <div class="flex items-center gap-2 border-b border-slate-700/50 pb-2"><i class="fas fa-envelope text-primary w-5"></i> <span class="text-slate-300"><strong class="text-white">Email:</strong> gedefaw49b@gmail.com</span></div>
+                        <div class="flex items-center gap-2 border-b border-slate-700/50 pb-2"><i class="fas fa-phone-alt text-primary w-5"></i> <span class="text-slate-300"><strong class="text-white">Phone:</strong> +251 923424149</span></div>
+                        <div class="flex items-center gap-2 border-b border-slate-700/50 pb-2"><i class="fas fa-map-marker-alt text-primary w-5"></i> <span class="text-slate-300"><strong class="text-white">City:</strong> Bahir Dar, Ethiopia</span></div>
+                        <div class="flex items-center gap-2 border-b border-slate-700/50 pb-2"><i class="fas fa-check-circle text-primary w-5"></i> <span class="text-slate-300"><strong class="text-white">Freelance:</strong> Available</span></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <button onclick="navigateTo('cv')" class="px-6 py-2.5 bg-primary text-white font-medium rounded hover:bg-primary/90 transition flex items-center gap-2 shadow-lg shadow-primary/20">
+                            <i class="fas fa-file-alt"></i> View Modern CV
+                        </button>
+                        <button onclick="navigateTo('contact')" class="px-6 py-2.5 border border-primary text-primary font-medium rounded hover:bg-primary hover:text-white transition flex items-center gap-2">
+                            <i class="fas fa-paper-plane"></i> Hire Me
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Skill Progress Bars -->
+                <div class="flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-6 border-b border-slate-700 pb-2 inline-block">Technical Expertise</h3>
+                    <div class="space-y-5">
+                        <!-- Skill 1 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-slate-200">PHP & MySQL</span>
+                                <span class="text-sm font-medium text-primary">95%</span>
+                            </div>
+                            <div class="w-full bg-darkBg rounded-full h-1.5 border border-slate-700/50">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-slate-200">HTML / CSS / Tailwind</span>
+                                <span class="text-sm font-medium text-primary">95%</span>
+                            </div>
+                            <div class="w-full bg-darkBg rounded-full h-1.5 border border-slate-700/50">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-slate-200">React & JavaScript</span>
+                                <span class="text-sm font-medium text-primary">90%</span>
+                            </div>
+                            <div class="w-full bg-darkBg rounded-full h-1.5 border border-slate-700/50">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 4 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-slate-200">Python (OpenCV, Automation)</span>
+                                <span class="text-sm font-medium text-primary">85%</span>
+                            </div>
+                            <div class="w-full bg-darkBg rounded-full h-1.5 border border-slate-700/50">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 5 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-slate-200">System Administration (Linux/Win)</span>
+                                <span class="text-sm font-medium text-primary">90%</span>
+                            </div>
+                            <div class="w-full bg-darkBg rounded-full h-1.5 border border-slate-700/50">
+                                <div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Education & Experience Timelines -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 reveal">
+                
+                <!-- Experience Timeline -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <i class="fas fa-briefcase text-primary"></i> Experience
+                    </h3>
+                    <div class="border-l-2 border-slate-700 pl-6 relative space-y-8">
+                        
+                        <!-- Job 1 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-darkBg border-2 border-primary group-hover:bg-primary transition"></span>
+                            <div class="bg-darkBg border border-slate-700 p-5 rounded-lg shadow-sm group-hover:border-primary/50 transition">
+                                <span class="text-xs font-semibold bg-primary/10 text-primary px-2 py-1 rounded inline-block mb-3">2018 – Present</span>
+                                <h4 class="text-lg font-bold text-slate-100">Software Programmer & OJS Administrator</h4>
+                                <h5 class="text-sm text-slate-400 mb-3 font-medium">Bahir Dar University</h5>
+                                <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside">
+                                    <li>Built and deployed a comprehensive Staff Clearance Management System.</li>
+                                    <li>Architect and maintain institutional management platforms.</li>
+                                    <li>Develop AI-based Smart Attendance Systems (OpenCV).</li>
+                                    <li>Administer Open Journal Systems (OJS) databases.</li>
+                                    <li>Provide technical support and system optimizations.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Add future jobs here in the same format -->
+
+                    </div>
+                </div>
+
+                <!-- Education Timeline -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <i class="fas fa-graduation-cap text-primary"></i> Education
+                    </h3>
+                    <div class="border-l-2 border-slate-700 pl-6 relative space-y-8">
+                        
+                        <!-- Edu 1 (Udacity) -->
+                        <div class="relative group">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-darkBg border-2 border-primary group-hover:bg-primary transition"></span>
+                            <div class="bg-darkBg border border-slate-700 p-5 rounded-lg shadow-sm group-hover:border-primary/50 transition">
+                                <span class="text-xs font-semibold bg-primary/10 text-primary px-2 py-1 rounded inline-block mb-3">Aug 2024 – Sep 2024</span>
+                                <h4 class="text-lg font-bold text-slate-100">Specialized Nanodegrees</h4>
+                                <h5 class="text-sm text-slate-400 mb-3 font-medium">Udacity (Part of Accenture)</h5>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    Completed rigorous technical programs in <strong>Data Analysis Fundamentals</strong>, <strong>Android Developer Fundamentals</strong>, and <strong>Programming Fundamentals</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Edu 2 (Degree) -->
+                        <div class="relative group">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-darkBg border-2 border-primary group-hover:bg-primary transition"></span>
+                            <div class="bg-darkBg border border-slate-700 p-5 rounded-lg shadow-sm group-hover:border-primary/50 transition">
+                                <span class="text-xs font-semibold bg-primary/10 text-primary px-2 py-1 rounded inline-block mb-3">2014 – 2018</span>
+                                <h4 class="text-lg font-bold text-slate-100">BSc in Computer Science</h4>
+                                <h5 class="text-sm text-slate-400 mb-3 font-medium">University of Gondar | CGPA: 3.25</h5>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    Coursework focused on Data Communication, Database Systems, Network Administration, and Distributed Systems.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SERVICES SECTION -->
+    <section id="services" data-view="services" class="hidden pt-32 pb-20 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center reveal">
+                My <span class="gradient-text">Services</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1: Web Development -->
+                <div class="bg-cardBg p-8 rounded-xl border border-slate-700 hover:border-primary transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 reveal group">
+                    <div class="w-14 h-14 bg-darkBg border border-slate-600 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition duration-300">
+                        <i class="fas fa-globe text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Web Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Building responsive and scalable web applications, custom web portals, and websites designed for the efficient management of diverse business activities using modern frameworks.</p>
+                </div>
+
+                <!-- Service 2: Full-Stack -->
+                <div class="bg-cardBg p-8 rounded-xl border border-slate-700 hover:border-primary transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 reveal group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-darkBg border border-slate-600 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition duration-300">
+                        <i class="fas fa-layer-group text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Full-Stack Web Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-2"><strong class="text-slate-200">Frontend:</strong> Creating interactive UI/UX with React and Tailwind CSS.</p>
+                    <p class="text-slate-400 text-sm leading-relaxed"><strong class="text-slate-200">Backend:</strong> Developing RESTful APIs and GraphQL services using Node.js, Express.js, MongoDB, and MySQL.</p>
+                </div>
+
+                <!-- Service 3: API Integration -->
+                <div class="bg-cardBg p-8 rounded-xl border border-slate-700 hover:border-primary transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 reveal group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-darkBg border border-slate-600 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition duration-300">
+                        <i class="fas fa-plug text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">API Integration</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Seamlessly connecting applications with third-party APIs to extend functionality, including secure payment gateways, interactive maps, and real-time data synchronization.</p>
+                </div>
+
+                <!-- Service 4: Deployment -->
+                <div class="bg-cardBg p-8 rounded-xl border border-slate-700 hover:border-primary transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 reveal group" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-darkBg border border-slate-600 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition duration-300">
+                        <i class="fas fa-cloud-upload-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Project Deployment</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Ensuring high availability and scalability by securely hosting and deploying full-stack applications on industry-leading cloud platforms like AWS, DigitalOcean, and Firebase.</p>
+                </div>
+
+                <!-- Service 5: System Admin -->
+                <div class="bg-cardBg p-8 rounded-xl border border-slate-700 hover:border-primary transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 reveal group" style="transition-delay: 0.4s;">
+                    <div class="w-14 h-14 bg-darkBg border border-slate-600 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition duration-300">
+                        <i class="fas fa-server text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">System Administration</h3>
+                    <ul class="text-slate-400 text-sm space-y-2.5 leading-relaxed">
+                        <li class="flex items-start gap-2"><i class="fas fa-cog text-primary mt-1 text-xs"></i> <span><strong>Servers:</strong> Config & Maintenance (Linux/Win)</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-cloud text-primary mt-1 text-xs"></i> <span><strong>Cloud:</strong> AWS, Azure, Google Cloud</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-database text-primary mt-1 text-xs"></i> <span><strong>Database:</strong> Management (MySQL, NoSQL)</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-shield-alt text-primary mt-1 text-xs"></i> <span><strong>Security:</strong> Firewalls, SSL, Load Balancing</span></li>
+                        <li class="flex items-start gap-2"><i class="fas fa-sync text-primary mt-1 text-xs"></i> <span><strong>CI/CD:</strong> GitHub Actions Automation</span></li>
+                    </ul>
+                </div>
+
+                <!-- Service 6: AI & Enterprise (Retained original unique skills) -->
+                <div class="bg-cardBg p-8 rounded-xl border border-slate-700 hover:border-primary transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 reveal group" style="transition-delay: 0.5s;">
+                    <div class="w-14 h-14 bg-darkBg border border-slate-600 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition duration-300">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI & Enterprise Systems</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Architecting secure, centralized institutional dashboards and integrating intelligent tools like OpenCV and DeepFace to automate complex workflows and media processing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" data-view="portfolio" class="hidden pt-32 pb-20 bg-cardBg min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-4 text-center reveal">
+                Featured <span class="gradient-text">Portfolio</span>
+            </h2>
+            <p class="text-slate-400 text-center mb-10 max-w-2xl mx-auto reveal">Showcasing enterprise solutions, automated media processing, and full-stack development projects.</p>
+            
+            <!-- Portfolio Filters (Modern Portfolio Feature) -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="px-5 py-2 rounded-full text-sm font-medium bg-primary text-white transition filter-btn shadow-lg" data-filter="all">All Projects</button>
+                <button class="px-5 py-2 rounded-full text-sm font-medium bg-darkBg border border-slate-700 text-slate-300 hover:border-primary hover:text-white transition filter-btn shadow-sm" data-filter="enterprise">Enterprise</button>
+                <button class="px-5 py-2 rounded-full text-sm font-medium bg-darkBg border border-slate-700 text-slate-300 hover:border-primary hover:text-white transition filter-btn shadow-sm" data-filter="ai">AI & Automation</button>
+                <button class="px-5 py-2 rounded-full text-sm font-medium bg-darkBg border border-slate-700 text-slate-300 hover:border-primary hover:text-white transition filter-btn shadow-sm" data-filter="media">Media</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Project 1: Clearance System -->
+                <div class="portfolio-item bg-cardBg rounded-xl overflow-hidden border border-slate-700 hover:border-primary/50 transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 flex flex-col reveal" data-category="enterprise">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden group">
+                        <img src="bdu clearance.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/3b82f6?text=BDU+Clearance'" 
+                             alt="BDU Clearance Management System Interface" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                             loading="lazy">
+                        <!-- Dark gradient overlay so it blends beautifully with the card -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b] via-transparent to-transparent opacity-90 pointer-events-none"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold mb-2">Staff Clearance Management System</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-1">
+                            Architected and developed a comprehensive staff clearance management system for Bahir Dar University. Replaced manual, paper-based workflows with a secure, centralized dashboard, dramatically improving efficiency for administrative staff and students.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Enterprise Workflow</span>
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Full-Stack</span>
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Certification System (certthanks.jpg) -->
+                <div class="portfolio-item bg-cardBg rounded-xl overflow-hidden border border-slate-700 hover:border-primary/50 transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 flex flex-col reveal" style="transition-delay: 0.1s;" data-category="ai">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden group">
+                        <img src="certthanks.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/3b82f6?text=Certificate+System'" 
+                             alt="Automated Certification System" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                             loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b] via-transparent to-transparent opacity-90 pointer-events-none"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold mb-2">Automated Certification Engine</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-1">
+                            Engineered an automated digital credential system. Designed to dynamically generate, format, and distribute high-quality certificates of appreciation and completion for university events and technical training programs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Automation</span>
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Python</span>
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Image Processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Video Slides (slide_videomp_.mp4) -->
+                <div class="portfolio-item bg-cardBg rounded-xl overflow-hidden border border-slate-700 hover:border-primary/50 transition transform hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10 flex flex-col reveal" style="transition-delay: 0.2s;" data-category="media">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden group">
+                        <!-- Autoplaying muted video acts like a high-quality GIF -->
+                        <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <source src="slide_videomp_.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b] via-transparent to-transparent opacity-90 pointer-events-none"></div>
+                        
+                        <!-- Video Play Icon Overlay -->
+                        <div class="absolute top-3 right-3 bg-darkBg/80 backdrop-blur-sm text-primary p-2 rounded-full border border-slate-700/50">
+                            <i class="fas fa-play text-xs ml-0.5"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold mb-2">Dynamic Media & Slide Generator</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-1">
+                            Built a media processing pipeline capable of generating, encoding, and streaming MP4 video presentations. Handled complex media workflows to convert static educational and administrative data into dynamic video slides.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Media Encoding</span>
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Web Video</span>
+                            <span class="text-xs bg-darkBg text-primary px-2 py-1 rounded border border-slate-700">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW CV / RESUME SECTION -->
+    <section id="cv" data-view="cv" class="hidden pt-32 pb-20 min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="bg-cardBg shadow-2xl rounded-2xl overflow-hidden border border-slate-800">
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <!-- Sidebar (Colored Panel) -->
+                    <div class="bg-primary p-8 text-white">
+                        <!-- Profile -->
+                        <div class="text-center mb-8">
+                            <div class="w-32 h-32 mx-auto bg-primary/20 rounded-full mb-4 overflow-hidden border-4 border-white/50">
+                                <img src="my profile.jpg" onerror="this.src='https://placehold.co/200x200/indigo/white?text=Gedefaw'" class="w-full h-full object-cover">
+                            </div>
+                            <h1 class="text-2xl font-bold">Gedefaw Belete</h1>
+                            <p class="text-white/80 text-sm">Software Programmer & OJS Administrator</p>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="space-y-4 text-white/80 text-sm">
+                            <div>
+                                <p class="font-bold text-white uppercase text-xs mb-1 tracking-wider">Contact</p>
+                                <p>📍 Bahir Dar, Ethiopia</p>
+                                <p>📧 gedefaw49b@gmail.com</p>
+                                <p>📞 +251-923424149</p>
+                            </div>
+                            
+                            <!-- Skills -->
+                            <div>
+                                <p class="font-bold text-white uppercase text-xs mb-2 tracking-wider mt-6">Core Skills</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">PHP</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">OJS Admin</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">React</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">Python</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">SQL</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">JavaScript</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">Tailwind CSS</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">OpenCV</span>
+                                    <span class="px-2 py-1 bg-black/20 rounded text-xs">Linux</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="col-span-2 p-8 md:p-12">
+                        <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-primary pb-2">Professional Summary</h2>
+                        <p class="text-slate-300 leading-relaxed mb-10">
+                            Software Programmer and OJS Administrator with deep expertise in full-stack web development. Experienced in managing academic publishing systems, database migrations, and architecting scalable backend solutions.
+                        </p>
+
+                        <h2 class="text-2xl font-bold text-white mb-6">Work Experience</h2>
+                        <div class="space-y-8 relative border-l-2 border-primary/30 ml-2 pl-6">
+                            <div class="relative">
+                                <div class="absolute -left-[33px] top-1 w-4 h-4 bg-primary rounded-full"></div>
+                                <h3 class="font-bold text-white">Software Programmer & OJS Administrator</h3>
+                                <p class="text-primary font-medium text-sm">Bahir Dar University | 2019 – Present</p>
+                                <ul class="list-disc list-inside mt-2 text-slate-400 text-sm space-y-1">
+                                    <li>Built and deployed a comprehensive Staff Clearance Management System.</li>
+                                    <li>Optimize and manage complex Open Journal Systems (OJS) databases.</li>
+                                    <li>Architect and deploy institutional management platforms.</li>
+                                    <li>Develop computer vision-based automation systems.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h2 class="text-2xl font-bold text-white mt-10 mb-6">Education</h2>
+                        <div class="p-4 bg-darkBg rounded-xl border border-slate-700">
+                            <h3 class="font-bold text-white">BSc in Computer Science</h3>
+                            <p class="text-slate-400 text-sm">University of Gondar | Graduated: 2018 | CGPA: 3.25</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" data-view="about" class="hidden py-20 bg-darkBg border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-16 text-center reveal">
+                My <span class="gradient-text">Journey</span>
+            </h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- Timeline Container -->
+                <div class="relative border-l-2 border-slate-700 pl-8 space-y-12">
+                    
+                    <!-- Journey Item 1 (Recent Certs) -->
+                    <div class="relative reveal">
+                        <div class="absolute w-5 h-5 bg-primary rounded-full -left-[43px] top-1 shadow-lg shadow-primary/60 border-4 border-darkBg"></div>
+                        <span class="text-sm font-bold text-primary tracking-widest uppercase mb-2 block">September 2024</span>
+                        <div class="bg-cardBg p-6 rounded-xl border border-slate-700 hover:border-primary/50 transition shadow-lg group">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition">Specialized Nanodegrees</h3>
+                            <h4 class="text-slate-400 font-medium mb-4">Udacity (Part of Accenture)</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-darkBg border border-slate-600 flex items-center justify-center"><i class="fas fa-chart-pie text-primary"></i></div>
+                                    <span class="text-sm text-slate-300">Data Analysis Fundamentals</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-darkBg border border-slate-600 flex items-center justify-center"><i class="fab fa-android text-green-400"></i></div>
+                                    <span class="text-sm text-slate-300">Android Developer Fundamentals</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Journey Item 2 (Programming Fund) -->
+                    <div class="relative reveal">
+                        <div class="absolute w-5 h-5 bg-slate-600 rounded-full -left-[43px] top-1 border-4 border-darkBg"></div>
+                        <span class="text-sm font-bold text-slate-400 tracking-widest uppercase mb-2 block">August 2024</span>
+                        <div class="bg-cardBg p-6 rounded-xl border border-slate-700 hover:border-slate-500 transition shadow-lg">
+                            <h3 class="text-xl font-bold mb-2">Programming Fundamentals</h3>
+                            <h4 class="text-slate-400 font-medium">Udacity (Part of Accenture)</h4>
+                        </div>
+                    </div>
+
+                    <!-- Journey Item 3 (Degree) -->
+                    <div class="relative reveal">
+                        <div class="absolute w-5 h-5 bg-slate-600 rounded-full -left-[43px] top-1 border-4 border-darkBg"></div>
+                        <span class="text-sm font-bold text-slate-400 tracking-widest uppercase mb-2 block">July 2018</span>
+                        <div class="bg-cardBg p-6 rounded-xl border border-slate-700 hover:border-slate-500 transition shadow-lg">
+                            <h3 class="text-xl font-bold mb-2">BSc in Computer Science</h3>
+                            <h4 class="text-slate-400 font-medium mb-4">University of Gondar, Ethiopia</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">Graduated with a CGPA of 3.25. Coursework focused on Data Communication, Database Systems, Network Administration, and Distributed Systems, taught entirely in English.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" data-view="contact" class="hidden pt-32 pb-20 relative overflow-hidden bg-darkBg min-h-screen">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    I'm currently based in Bahir Dar, Ethiopia, and am always open to discussing new software development projects, technical challenges, or potential collaborations.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Contact Information Card -->
+                <div class="bg-cardBg border border-slate-700 p-8 rounded-xl h-full flex flex-col justify-center shadow-lg">
+                    <h3 class="text-2xl font-bold mb-8 border-b border-slate-700 pb-4">Contact Information</h3>
+                    
+                    <div class="space-y-8 flex-1">
+                        <a href="mailto:gedefaw49b@gmail.com" class="flex items-center gap-6 group">
+                            <div class="w-14 h-14 bg-darkBg rounded-full flex items-center justify-center border border-slate-600 group-hover:border-primary group-hover:bg-primary/10 transition duration-300">
+                                <i class="fas fa-envelope text-2xl text-slate-300 group-hover:text-primary transition duration-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400 mb-1">Email</p>
+                                <p class="text-lg font-medium text-slate-200 group-hover:text-primary transition">gedefaw49b@gmail.com</p>
+                            </div>
+                        </a>
+                        
+                        <a href="tel:+251923424149" class="flex items-center gap-6 group">
+                            <div class="w-14 h-14 bg-darkBg rounded-full flex items-center justify-center border border-slate-600 group-hover:border-primary group-hover:bg-primary/10 transition duration-300">
+                                <i class="fas fa-phone-alt text-2xl text-slate-300 group-hover:text-primary transition duration-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400 mb-1">Phone</p>
+                                <p class="text-lg font-medium text-slate-200 group-hover:text-primary transition">+251-923424149</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center gap-6 group">
+                            <div class="w-14 h-14 bg-darkBg rounded-full flex items-center justify-center border border-slate-600">
+                                <i class="fas fa-map-marker-alt text-2xl text-slate-300"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400 mb-1">Location</p>
+                                <p class="text-lg font-medium text-slate-200">Bahir Dar, Ethiopia</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-slate-700 text-center">
+                        <button onclick="copyEmail()" class="w-full py-3 bg-darkBg border border-slate-600 text-slate-300 font-semibold rounded-lg hover:border-primary hover:text-white transition flex items-center justify-center group">
+                            <i class="far fa-copy mr-2 group-hover:scale-110 transition"></i> Copy Email Address
+                        </button>
+                        <p id="copy-msg" class="text-green-400 text-sm mt-3 opacity-0 transition-opacity absolute w-full text-center left-0">Email copied to clipboard!</p>
+                    </div>
+                </div>
+
+                <!-- Professional Contact Form UI -->
+                <div class="bg-cardBg border border-slate-700 p-8 rounded-xl h-full relative shadow-lg">
+                    <h3 class="text-2xl font-bold mb-8 border-b border-slate-700 pb-4">Send a Message</h3>
+                    
+                    <form id="contact-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Your Name</label>
+                            <input type="text" class="w-full bg-darkBg border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Your Email</label>
+                            <input type="email" class="w-full bg-darkBg border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" placeholder="john@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Message</label>
+                            <textarea rows="4" class="w-full bg-darkBg border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition resize-none" placeholder="How can we work together?" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-primary text-white font-semibold rounded-lg shadow-lg shadow-primary/30 hover:bg-primary/90 transition transform hover:-translate-y-0.5">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+
+                    <!-- Success Message Overlay -->
+                    <div id="form-success" class="absolute inset-0 bg-cardBg/95 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-20">
+                        <div class="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+                            <i class="fas fa-check text-4xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Message Sent!</h4>
+                        <p class="text-slate-400 text-center px-8 mb-8">Thank you for reaching out. I will get back to you as soon as possible.</p>
+                        <button onclick="resetForm()" class="px-8 py-3 border border-slate-600 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700 hover:border-slate-500 transition font-medium">Send Another</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl opacity-5 pointer-events-none z-0">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full fill-current text-primary">
+                <path d="M0,100 C20,0 50,0 100,100 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- AI Assistant Floating Widget -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="ai-chat-window" class="chat-closed mb-4 w-[350px] max-w-[calc(100vw-3rem)] h-[450px] max-h-[70vh] bg-cardBg border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden hidden">
+            <!-- Header -->
+            <div class="bg-darkBg border-b border-slate-700 p-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-100">Gedefaw's AI Assistant</h4>
+                        <p class="text-xs text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block animate-pulse"></span> Online</p>
+                    </div>
+                </div>
+                <button id="close-chat-btn" class="text-slate-400 hover:text-white transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/50">
+                <!-- Initial Bot Message -->
+                <div class="flex gap-3 message-bubble">
+                    <div class="w-8 h-8 rounded-full bg-primary/20 flex-shrink-0 flex items-center justify-center text-primary mt-1">
+                        <i class="fas fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl rounded-tl-sm px-4 py-2 text-sm text-slate-200 shadow-sm">
+                        Hi! I'm Gedefaw's AI assistant powered by Gemini. Feel free to ask me anything about his skills, experience, or projects!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-3 bg-darkBg border-t border-slate-700">
+                <form id="ai-chat-form" class="flex gap-2">
+                    <input type="text" id="ai-chat-input" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" placeholder="Ask about PHP or React..." autocomplete="off">
+                    <button type="submit" class="bg-primary text-white p-2 rounded-lg hover:bg-primary/90 transition flex items-center justify-center w-10 disabled:opacity-50 disabled:cursor-not-allowed" id="ai-chat-submit">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Floating Toggle Button -->
+        <button id="ai-chat-toggle" class="w-14 h-14 bg-primary text-white rounded-full shadow-xl shadow-primary/50 hover:bg-primary/90 hover:scale-105 transition transform flex items-center justify-center text-2xl relative group">
+            <i class="fas fa-comment-dots"></i>
+            <!-- Tooltip -->
+            <span class="absolute -top-10 right-0 bg-slate-800 text-xs text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-slate-700 shadow-xl pointer-events-none">Chat with AI</span>
+        </button>
+    </div>
+
+    <footer class="bg-cardBg border-t border-slate-800 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            
+            <!-- Branding -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <div class="text-2xl font-bold tracking-tighter text-white mb-2">GBA<span class="text-primary">.</span></div>
+                <p class="text-slate-400 text-sm max-w-xs">Software Programmer specializing in full-stack web development and AI integration.</p>
+            </div>
+
+            <!-- Social & Copyright -->
+            <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                <div class="flex gap-4 mb-4">
+                    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="w-10 h-10 rounded-full bg-darkBg border border-slate-700 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank" class="w-10 h-10 rounded-full bg-darkBg border border-slate-700 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+                <p class="text-slate-500 text-sm">
+                    &copy; 2026 Gedefaw Belete Ashagrie.<br/>All rights reserved. Based in Bahir Dar.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Single Page Application (SPA) Routing Logic
+        const navLinks = document.querySelectorAll('.nav-link');
+        const views = document.querySelectorAll('[data-view]');
+
+        let currentActiveView = 'home';
+        let isTransitioning = false;
+
+        function navigateTo(targetView) {
+            // Prevent spam-clicking or re-navigating to the same page
+            if (targetView === currentActiveView || isTransitioning) return;
+            isTransitioning = true;
+
+            const currentElements = document.querySelectorAll(`[data-view="${currentActiveView}"]`);
+            const targetElements = document.querySelectorAll(`[data-view="${targetView}"]`);
+
+            // Update Link Colors for menu items immediately
+            document.querySelectorAll('.menu-item').forEach(link => {
+                const target = link.getAttribute('data-target') || link.getAttribute('href').replace('#', '');
+                if (target === targetView) {
+                    link.classList.add('text-primary');
+                    link.classList.remove('text-slate-300');
+                } else {
+                    link.classList.remove('text-primary');
+                    link.classList.add('text-slate-300');
+                }
+            });
+
+            // 1. Slide OUT current views
+            currentElements.forEach(el => {
+                el.classList.add('slide-exit');
+            });
+
+            // 2. Wait for slide-out to finish, swap visibility, and slide IN new views
+            setTimeout(() => {
+                // Hide old elements
+                currentElements.forEach(el => {
+                    el.classList.add('hidden');
+                    el.classList.remove('slide-exit');
+                });
+
+                // Scroll to top of the page smoothly
+                window.scrollTo({ top: 0 });
+
+                // Show new elements with slide-in animation
+                targetElements.forEach(el => {
+                    el.classList.remove('hidden');
+                    el.classList.add('slide-enter');
+                    // Trigger reveal animations instantly when tab is clicked
+                    el.classList.add('active');
+                    const childReveals = el.querySelectorAll('.reveal');
+                    childReveals.forEach(r => r.classList.add('active'));
+                });
+
+                currentActiveView = targetView;
+
+                // 3. Clean up classes after slide-in finishes
+                setTimeout(() => {
+                    targetElements.forEach(el => {
+                        el.classList.remove('slide-enter');
+                    });
+                    isTransitioning = false; // unlock navigation
+                }, 400); // 400ms matches the slideIn animation duration
+
+            }, 300); // 300ms matches the slideOut animation duration
+
+            // Close mobile menu if open
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // Attach event listeners to all nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetView = link.getAttribute('data-target') || link.getAttribute('href').replace('#', '');
+                
+                // Update URL hash without causing a page jump
+                window.history.pushState(null, null, `#${targetView}`);
+                
+                navigateTo(targetView);
+            });
+        });
+
+        // Handle initial load based on URL hash (if user reloads the page on a specific tab)
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash && document.querySelector(`[data-view="${initialHash}"]`)) {
+                // Instantly swap without animation on initial load
+                views.forEach(view => view.classList.add('hidden'));
+                
+                const targetElements = document.querySelectorAll(`[data-view="${initialHash}"]`);
+                targetElements.forEach(el => {
+                    el.classList.remove('hidden');
+                    el.classList.add('active');
+                    const childReveals = el.querySelectorAll('.reveal');
+                    childReveals.forEach(r => r.classList.add('active'));
+                });
+
+                document.querySelectorAll('.menu-item').forEach(link => {
+                    const target = link.getAttribute('data-target') || link.getAttribute('href').replace('#', '');
+                    if (target === initialHash) {
+                        link.classList.add('text-primary');
+                        link.classList.remove('text-slate-300');
+                    } else {
+                        link.classList.remove('text-primary');
+                        link.classList.add('text-slate-300');
+                    }
+                });
+                currentActiveView = initialHash;
+            }
+        });
+
+        // Navbar background opacity on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Copy email function
+        function copyEmail() {
+            const email = "gedefaw49b@gmail.com";
+            // Create a temporary textarea element to copy from
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = email;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+            
+            // Show feedback message
+            const msg = document.getElementById('copy-msg');
+            msg.style.opacity = '1';
+            setTimeout(() => {
+                msg.style.opacity = '0';
+            }, 2500);
+        }
+
+        // Handle form submission UI
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Prevent page reload
+            // Show success overlay
+            document.getElementById('form-success').classList.remove('opacity-0', 'pointer-events-none');
+            // Clear form inputs
+            document.getElementById('contact-form').reset();
+        }
+
+        // Reset form UI to allow sending another message
+        function resetForm() {
+            document.getElementById('form-success').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Scroll Reveal Animation Observer
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+            
+            const revealOptions = {
+                threshold: 0.15, // Trigger when 15% of element is visible
+                rootMargin: "0px 0px -50px 0px"
+            };
+            
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add("active");
+                        // Unobserve once revealed so it doesn't animate again when scrolling up
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+            
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+
+            // Portfolio Filtering Logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset all buttons to inactive state
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white', 'shadow-lg');
+                        b.classList.add('bg-darkBg', 'text-slate-300', 'shadow-sm');
+                    });
+                    
+                    // Set active state on clicked button
+                    btn.classList.remove('bg-darkBg', 'text-slate-300', 'shadow-sm');
+                    btn.classList.add('bg-primary', 'text-white', 'shadow-lg');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    // Filter items with smooth transition
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'flex';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1) translateY(0)';
+                            }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.9) translateY(10px)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 400); // Wait for transition to finish
+                        }
+                    });
+                });
+            });
+        });
+
+        // ==========================================
+        // AI Chatbot Logic (Powered by Gemini API)
+        // ==========================================
+        const chatToggleBtn = document.getElementById('ai-chat-toggle');
+        const chatWindow = document.getElementById('ai-chat-window');
+        const closeChatBtn = document.getElementById('close-chat-btn');
+        const chatForm = document.getElementById('ai-chat-form');
+        const chatInput = document.getElementById('ai-chat-input');
+        const chatMessages = document.getElementById('ai-chat-messages');
+        const chatSubmitBtn = document.getElementById('ai-chat-submit');
+
+        let isChatOpen = false;
+
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chatWindow.classList.remove('hidden');
+                setTimeout(() => {
+                    chatWindow.classList.remove('chat-closed');
+                    chatWindow.classList.add('chat-open');
+                    chatInput.focus();
+                }, 10);
+            } else {
+                chatWindow.classList.remove('chat-open');
+                chatWindow.classList.add('chat-closed');
+                setTimeout(() => {
+                    chatWindow.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        chatToggleBtn.addEventListener('click', toggleChat);
+        closeChatBtn.addEventListener('click', toggleChat);
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex gap-3 message-bubble ${sender === 'user' ? 'flex-row-reverse' : ''}`;
+            
+            const iconDiv = document.createElement('div');
+            iconDiv.className = `w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center mt-1 ${sender === 'user' ? 'bg-slate-700 text-slate-300' : 'bg-primary/20 text-primary'}`;
+            iconDiv.innerHTML = sender === 'user' ? '<i class="fas fa-user text-xs"></i>' : '<i class="fas fa-robot text-xs"></i>';
+
+            const textDiv = document.createElement('div');
+            textDiv.className = `border rounded-2xl px-4 py-2 text-sm text-slate-200 shadow-sm ${
+                sender === 'user' 
+                ? 'bg-primary border-primary rounded-tr-sm text-white' 
+                : 'bg-slate-800 border-slate-700 rounded-tl-sm'
+            }`;
+            
+            // Basic markdown support for bolding
+            let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            textDiv.innerHTML = formattedText;
+
+            msgDiv.appendChild(iconDiv);
+            msgDiv.appendChild(textDiv);
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const msgDiv = document.createElement('div');
+            msgDiv.id = id;
+            msgDiv.className = `flex gap-3 message-bubble`;
+            msgDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-primary/20 flex-shrink-0 flex items-center justify-center text-primary mt-1">
+                    <i class="fas fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1 shadow-sm">
+                    <div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+                    <div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+                    <div class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+                </div>
+            `;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+
+        function removeTypingIndicator(id) {
+            const indicator = document.getElementById(id);
+            if (indicator) indicator.remove();
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            // 1. Show User Message
+            appendMessage(userText, 'user');
+            chatInput.value = '';
+            chatInput.disabled = true;
+            chatSubmitBtn.disabled = true;
+
+            // 2. Show Typing Indicator
+            const typingId = showTypingIndicator();
+
+            // 3. Call Gemini API
+            try {
+                // System instructions give the LLM context about YOU
+                const systemPrompt = "You are an AI assistant built into the professional portfolio website of Gedefaw Belete Ashagrie. Your job is to answer questions from visitors (like recruiters or clients) about Gedefaw. Context: Gedefaw is a Software Programmer based in Bahir Dar, Ethiopia (Email: gedefaw49b@gmail.com). He holds a BSc in Computer Science from the University of Gondar (CGPA 3.25, graduated 2018). He currently works at Bahir Dar University. Core skills: PHP, Python, React, Java, C++, OpenCV, DeepFace, MySQL, Enterprise Systems, OJS Administration. Key Projects: 1) BDU Clearance Management System (Enterprise workflow, full-stack), 2) Automated Certification Engine (Python, image processing), 3) Dynamic Media & Slide Generator (Video encoding). Recent Certifications (Udacity, 2024): Data Analysis Fundamentals, Android Developer Fundamentals, Programming Fundamentals. Keep your answers extremely concise (1-2 short paragraphs max), professional, friendly, and directly related to Gedefaw's portfolio. If asked something unrelated, politely steer the conversation back to Gedefaw's professional qualifications. Do not make up information that is not listed here.";
+                
+                // Note: apiKey is handled natively by the Canvas preview environment
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userText }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error('API request failed');
+                }
+
+                const result = await response.json();
+                const aiResponseText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                removeTypingIndicator(typingId);
+
+                if (aiResponseText) {
+                    appendMessage(aiResponseText, 'bot');
+                } else {
+                    appendMessage("I'm sorry, I encountered an issue generating a response. Please try again.", 'bot');
+                }
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                removeTypingIndicator(typingId);
+                appendMessage("Sorry, I'm having trouble connecting to the AI brain right now. You can always email Gedefaw directly at gedefaw49b@gmail.com!", 'bot');
+            } finally {
+                chatInput.disabled = false;
+                chatSubmitBtn.disabled = false;
+                chatInput.focus();
+            }
+        });
+
+        // ==========================================
+        // Dynamic Typing Animation (Hero Section)
+        // ==========================================
+        const typedTextSpan = document.getElementById("typed-text");
+        const roles = [
+            "Software Programmer", 
+            "Full-Stack Developer", 
+            "Enterprise Systems Architect", 
+            "AI Integration Engineer"
+        ];
+        const typingDelay = 100;
+        const erasingDelay = 50;
+        const newTextDelay = 2000; // Delay before typing the next word
+        let roleIndex = 0;
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < roles[roleIndex].length) {
+                typedTextSpan.textContent += roles[roleIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingDelay);
+            } else {
+                // Word is fully typed out, wait then erase
+                setTimeout(erase, newTextDelay);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typedTextSpan.textContent = roles[roleIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingDelay);
+            } else {
+                // Word is fully erased, move to the next word
+                roleIndex++;
+                if (roleIndex >= roles.length) roleIndex = 0;
+                setTimeout(type, typingDelay + 500);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Start the typing animation after a brief delay
+            if(roles.length) setTimeout(type, 1000);
+        });
+
+        // ==========================================
+        // Color Theme Switcher Logic
+        // ==========================================
+        const colorBtns = document.querySelectorAll('.color-btn');
+        
+        function setColor(color) {
+            document.documentElement.setAttribute('data-color', color);
+            localStorage.setItem('color', color);
+            
+            // Update active rings on buttons
+            colorBtns.forEach(btn => {
+                if (btn.dataset.color === color) {
+                    btn.classList.add('ring-2');
+                    btn.classList.remove('ring-0');
+                } else {
+                    btn.classList.remove('ring-2');
+                    btn.classList.add('ring-0');
+                }
+            });
+        }
+
+        colorBtns.forEach(btn => {
+            btn.addEventListener('click', () => setColor(btn.dataset.color));
+            btn.addEventListener('click', () => {
+                setColor(btn.dataset.color);
+                // Auto-close dropdowns after picking a color
+                if (desktopColorDropdown) {
+                    desktopColorDropdown.classList.remove('dropdown-open');
+                    desktopColorDropdown.classList.add('dropdown-closed');
+                }
+                if (mobileColorDropdown) {
+                    mobileColorDropdown.classList.remove('dropdown-open');
+                    mobileColorDropdown.classList.add('dropdown-closed');
+                }
+            });
+        });
+        
+        // Initialize active ring on load
+        setColor(savedColor);
+
+        // Color Menu Dropdown Toggles
+        const desktopColorToggle = document.getElementById('desktop-color-toggle');
+        const desktopColorDropdown = document.getElementById('desktop-color-dropdown');
+        const mobileColorToggle = document.getElementById('mobile-color-toggle');
+        const mobileColorDropdown = document.getElementById('mobile-color-dropdown');
+
+        if (desktopColorToggle && desktopColorDropdown) {
+            desktopColorToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                desktopColorDropdown.classList.toggle('dropdown-open');
+                desktopColorDropdown.classList.toggle('dropdown-closed');
+            });
+        }
+        if (mobileColorToggle && mobileColorDropdown) {
+            mobileColorToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileColorDropdown.classList.toggle('dropdown-open');
+                mobileColorDropdown.classList.toggle('dropdown-closed');
+            });
+        }
+        // Close color menus when clicking outside
+        document.addEventListener('click', (e) => {
+            if (desktopColorDropdown && !desktopColorDropdown.contains(e.target) && e.target !== desktopColorToggle) {
+                if (desktopColorDropdown.classList.contains('dropdown-open')) {
+                    desktopColorDropdown.classList.remove('dropdown-open');
+                    desktopColorDropdown.classList.add('dropdown-closed');
+                }
+            }
+            if (mobileColorDropdown && !mobileColorDropdown.contains(e.target) && e.target !== mobileColorToggle) {
+                if (mobileColorDropdown.classList.contains('dropdown-open')) {
+                    mobileColorDropdown.classList.remove('dropdown-open');
+                    mobileColorDropdown.classList.add('dropdown-closed');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
